@@ -2,13 +2,13 @@ package teste;
 
 import modelo.*;
 import service.GerenciadorCliente;
-import service.GerenciadorVeiculos;
+import service.GerenciadorVeiculo;
 
 import java.time.LocalDate;
 
 public class Main {
     static void main() {
-        GerenciadorVeiculos gerenciadorVeiculos = new GerenciadorVeiculos();
+        GerenciadorVeiculo gerenciadorVeiculos = new GerenciadorVeiculo();
         Carro carro = new Carro("H124209", "Carro", "Mercedes", "Rico", 2020,20);
         gerenciadorVeiculos.adicionarVeiculo(carro);
         System.out.println(gerenciadorVeiculos.calcularAluguel(carro));

@@ -6,7 +6,7 @@ package visao;
 
 import javax.swing.JOptionPane;
 import modelo.*;
-import service.GerenciadorVeiculos;
+import service.GerenciadorVeiculo;
 
 /**
  *
@@ -20,12 +20,12 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
      * Creates new form TelaCadastrarCarro
      */
     
-    private GerenciadorVeiculos gerenciadorVeiculos;
+    private GerenciadorVeiculo gerenciadorVeiculo;
     private TelaCarro telaCarro;
     
-    public TelaCadastrarCarro(GerenciadorVeiculos gerenciadorVeiculos, TelaCarro telaCarro) {
+    public TelaCadastrarCarro(GerenciadorVeiculo gerenciadorVeiculo, TelaCarro telaCarro) {
         initComponents();
-        this.gerenciadorVeiculos = gerenciadorVeiculos;
+        this.gerenciadorVeiculo = gerenciadorVeiculo;
         this.telaCarro = telaCarro;
         this.configTelas();
     }
@@ -57,7 +57,7 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
         jTextField_Marca = new javax.swing.JTextField();
         jTextField_AnoFabricacao = new javax.swing.JTextField();
         jTextField_Modelo = new javax.swing.JTextField();
-        jToggleButton_Cadastrar = new javax.swing.JToggleButton();
+        jButton_CadastrarCarro = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -78,8 +78,8 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
 
         jTextField_Marca.addActionListener(this::jTextField_MarcaActionPerformed);
 
-        jToggleButton_Cadastrar.setText("Cadastrar");
-        jToggleButton_Cadastrar.addActionListener(this::jToggleButton_CadastrarActionPerformed);
+        jButton_CadastrarCarro.setText("Cadastrar");
+        jButton_CadastrarCarro.addActionListener(this::jButton_CadastrarCarroActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -88,7 +88,6 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jToggleButton_Cadastrar)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(jPanel1Layout.createSequentialGroup()
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -109,7 +108,8 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createSequentialGroup()
                             .addComponent(jLabel9)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(jTextField_AnoFabricacao, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(jTextField_AnoFabricacao, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jButton_CadastrarCarro))
                 .addContainerGap(100, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -136,8 +136,8 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
                     .addComponent(jLabel9)
                     .addComponent(jTextField_AnoFabricacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jToggleButton_Cadastrar)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addComponent(jButton_CadastrarCarro)
+                .addContainerGap(42, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 310, 250));
@@ -145,7 +145,15 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton_CadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_CadastrarActionPerformed
+    private void jTextField_MarcaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_MarcaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField_MarcaActionPerformed
+
+    private void jTextField_TipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_TipoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField_TipoActionPerformed
+
+    private void jButton_CadastrarCarroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_CadastrarCarroActionPerformed
         try {
             String placa = jTextField_Placa.getText();
             String tipo = jTextField_Tipo.getText();
@@ -155,22 +163,22 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
             
             if(tipo.equalsIgnoreCase("Carro")) {
                 Carro carro = new Carro(placa, tipo, marca, modelo, anoFabricacao, 6);
-                gerenciadorVeiculos.adicionarVeiculo(carro);
+                gerenciadorVeiculo.adicionarVeiculo(carro);
                 telaCarro.carregarTabela();
                 this.dispose();
             } else if (tipo.equalsIgnoreCase("Moto")) {
                 Moto moto = new Moto(placa, tipo, marca, modelo, anoFabricacao, 6);
-                gerenciadorVeiculos.adicionarVeiculo(moto);
+                gerenciadorVeiculo.adicionarVeiculo(moto);
                 telaCarro.carregarTabela();
                 this.dispose();
             } else if (tipo.equalsIgnoreCase("Camionete")) {
                 Camionete camionete = new Camionete(placa, tipo, marca, modelo, anoFabricacao, 6);
-                gerenciadorVeiculos.adicionarVeiculo(camionete);
+                gerenciadorVeiculo.adicionarVeiculo(camionete);
                 telaCarro.carregarTabela();
                 this.dispose();
             } else {
                 Caminhao caminhao = new Caminhao(placa, tipo, marca, modelo, anoFabricacao, 6);
-                gerenciadorVeiculos.adicionarVeiculo(caminhao);
+                gerenciadorVeiculo.adicionarVeiculo(caminhao);
                 telaCarro.carregarTabela();
                 this.dispose();
             }
@@ -181,16 +189,8 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Atenção", JOptionPane.WARNING_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-        }      
-    }//GEN-LAST:event_jToggleButton_CadastrarActionPerformed
-
-    private void jTextField_MarcaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_MarcaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField_MarcaActionPerformed
-
-    private void jTextField_TipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_TipoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField_TipoActionPerformed
+        }
+    }//GEN-LAST:event_jButton_CadastrarCarroActionPerformed
 
     /**
      * @param args the command line arguments
@@ -218,6 +218,7 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton_CadastrarCarro;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel7;
@@ -229,6 +230,5 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField_Modelo;
     private javax.swing.JTextField jTextField_Placa;
     private javax.swing.JTextField jTextField_Tipo;
-    private javax.swing.JToggleButton jToggleButton_Cadastrar;
     // End of variables declaration//GEN-END:variables
 }

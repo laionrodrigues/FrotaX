@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class GerenciadorVeiculos {
+public class GerenciadorVeiculo {
     private final List<Veiculo> frota = new ArrayList();
     private int proximoId = 1;
     private BigDecimal precoFinal;

@@ -4,17 +4,20 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Cliente;
 import service.GerenciadorCliente;
+import service.GerenciadorVeiculo;
 
 public class TelaCliente extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCliente.class.getName());
     
     private GerenciadorCliente gerenciadorCliente;
+    private GerenciadorVeiculo gerenciadorVeiculo;
 
-    public TelaCliente(GerenciadorCliente gerenciadorCliente) {
+    public TelaCliente(GerenciadorCliente gerenciadorCliente, GerenciadorVeiculo gerenciadorVeiculo) {
         initComponents();
         this.configTelas();
         this.gerenciadorCliente = gerenciadorCliente;
+        this.gerenciadorVeiculo = gerenciadorVeiculo;
         carregarTabela();
         pack();
     }
@@ -155,7 +158,7 @@ public class TelaCliente extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton_VoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_VoltarActionPerformed
-        TelaPrincipal telaPrincipal = new TelaPrincipal();
+        TelaPrincipal telaPrincipal = new TelaPrincipal(gerenciadorVeiculo, gerenciadorCliente);
         telaPrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton_VoltarActionPerformed

@@ -3,19 +3,22 @@ package visao;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Veiculo;
-import service.GerenciadorVeiculos;
+import service.GerenciadorCliente;
+import service.GerenciadorVeiculo;
 import util.VerificarString;
 
 public class TelaCarro extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCarro.class.getName());
     
-    private GerenciadorVeiculos gerenciadorVeiculos;
+    private GerenciadorVeiculo gerenciadorVeiculo;
+    private GerenciadorCliente gerenciadorCliente;
 
-    public TelaCarro(GerenciadorVeiculos gerenciadorVeiculos) {
+    public TelaCarro(GerenciadorVeiculo gerenciadorVeiculo, GerenciadorCliente gerenciadorCliente) {
         initComponents();
         this.configTelas();
-        this.gerenciadorVeiculos = gerenciadorVeiculos;
+        this.gerenciadorVeiculo = gerenciadorVeiculo;
+        this.gerenciadorCliente = gerenciadorCliente;
         carregarTabela();
         pack();
     }
@@ -58,20 +61,20 @@ public class TelaCarro extends javax.swing.JFrame {
 
         jTable_TabelaCarros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Tipo", "Placa", "Marca", "Modelo", "Ano Fabr.", "Preço Base", "Disponível/Alugado"
+                "ID", "Tipo", "Placa", "Marca", "Modelo", "Ano Fabr."
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+                false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -154,7 +157,7 @@ public class TelaCarro extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton_VoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_VoltarActionPerformed
-        TelaPrincipal telaPrincipal = new TelaPrincipal();
+        TelaPrincipal telaPrincipal = new TelaPrincipal(gerenciadorVeiculo, gerenciadorCliente);
         telaPrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton_VoltarActionPerformed
@@ -166,10 +169,10 @@ public class TelaCarro extends javax.swing.JFrame {
             return;
         }
 
-        Veiculo veiculoParaRemover = gerenciadorVeiculos.listarVeiculos().get(linha);
+        Veiculo veiculoParaRemover = gerenciadorVeiculo.listarVeiculos().get(linha);
 
         try {
-            gerenciadorVeiculos.removerVeiculo(veiculoParaRemover);
+            gerenciadorVeiculo.removerVeiculo(veiculoParaRemover);
             carregarTabela();
             javax.swing.JOptionPane.showMessageDialog(this, "Veículo removido com sucesso.");
         } catch (IllegalArgumentException ex) {
@@ -178,7 +181,7 @@ public class TelaCarro extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton_RemoverCarroActionPerformed
 
     private void jButton_CadastrarCarroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_CadastrarCarroActionPerformed
-        TelaCadastrarCarro telaCadastrarCarro = new TelaCadastrarCarro(gerenciadorVeiculos, this);
+        TelaCadastrarCarro telaCadastrarCarro = new TelaCadastrarCarro(gerenciadorVeiculo, this);
         telaCadastrarCarro.setVisible(true);
     }//GEN-LAST:event_jButton_CadastrarCarroActionPerformed
 
@@ -187,16 +190,14 @@ public class TelaCarro extends javax.swing.JFrame {
         DefaultTableModel modelo = (DefaultTableModel) jTable_TabelaCarros.getModel();
         modelo.setRowCount(0);
 
-        for (Veiculo veiculo : gerenciadorVeiculos.listarVeiculos()) {
+        for (Veiculo veiculo : gerenciadorVeiculo.listarVeiculos()) {
             modelo.addRow(new Object[]{
                 veiculo.getId(),
                 veiculo.getTipo(),
                 veiculo.getPlaca(),
                 veiculo.getMarca(),
                 veiculo.getModelo(),
-                String.valueOf(veiculo.getAnoFabricacao()),
-                VerificarString.formatarMoedaReal(veiculo.getPrecoBase()),
-                veiculo.isDisponivel()
+                String.valueOf(veiculo.getAnoFabricacao())
             });
         }
     }

@@ -43,7 +43,6 @@
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="jToggleButton_Cadastrar" min="-2" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
                               <Component id="jLabel3" min="-2" pref="37" max="-2" attributes="0"/>
@@ -71,6 +70,7 @@
                               <Component id="jTextField_AnoFabricacao" min="-2" pref="100" max="-2" attributes="0"/>
                           </Group>
                       </Group>
+                      <Component id="jButton_CadastrarCarro" alignment="1" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="100" max="32767" attributes="0"/>
               </Group>
@@ -105,8 +105,8 @@
                       <Component id="jTextField_AnoFabricacao" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="jToggleButton_Cadastrar" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace pref="26" max="32767" attributes="0"/>
+                  <Component id="jButton_CadastrarCarro" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace pref="42" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -153,12 +153,12 @@
         </Component>
         <Component class="javax.swing.JTextField" name="jTextField_Modelo">
         </Component>
-        <Component class="javax.swing.JToggleButton" name="jToggleButton_Cadastrar">
+        <Component class="javax.swing.JButton" name="jButton_CadastrarCarro">
           <Properties>
             <Property name="text" type="java.lang.String" value="Cadastrar"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jToggleButton_CadastrarActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton_CadastrarCarroActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>
