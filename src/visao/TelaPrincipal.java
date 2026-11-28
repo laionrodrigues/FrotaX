@@ -31,8 +31,8 @@ public class TelaPrincipal extends javax.swing.JFrame {
         jMenuItem1 = new javax.swing.JMenuItem();
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        jToggleButton_GerenciarCliente = new javax.swing.JToggleButton();
-        jToggleButton_GerenciarVeiculo = new javax.swing.JToggleButton();
+        jButton_GerenciarClientes = new javax.swing.JButton();
+        jButton_GerenciarVeiculos = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         jMenuItem1.setText("jMenuItem1");
@@ -52,13 +52,11 @@ public class TelaPrincipal extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel2.setText("FrotaX");
 
-        jToggleButton_GerenciarCliente.setText("Gerenciar Clientes");
-        jToggleButton_GerenciarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jToggleButton_GerenciarCliente.addActionListener(this::jToggleButton_GerenciarClienteActionPerformed);
+        jButton_GerenciarClientes.setText("Gerenciar Clientes");
+        jButton_GerenciarClientes.addActionListener(this::jButton_GerenciarClientesActionPerformed);
 
-        jToggleButton_GerenciarVeiculo.setText("Gerenciar Veículos");
-        jToggleButton_GerenciarVeiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jToggleButton_GerenciarVeiculo.addActionListener(this::jToggleButton_GerenciarVeiculoActionPerformed);
+        jButton_GerenciarVeiculos.setText("Gerenciar Veículos");
+        jButton_GerenciarVeiculos.addActionListener(this::jButton_GerenciarVeiculosActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -67,21 +65,21 @@ public class TelaPrincipal extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(448, 448, 448)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jToggleButton_GerenciarVeiculo)
-                    .addComponent(jToggleButton_GerenciarCliente)
+                    .addComponent(jButton_GerenciarVeiculos)
+                    .addComponent(jButton_GerenciarClientes)
                     .addComponent(jLabel2))
-                .addGap(448, 448, 448))
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(180, 180, 180)
                 .addComponent(jLabel2)
-                .addGap(58, 58, 58)
-                .addComponent(jToggleButton_GerenciarCliente)
-                .addGap(39, 39, 39)
-                .addComponent(jToggleButton_GerenciarVeiculo)
-                .addContainerGap(329, Short.MAX_VALUE))
+                .addGap(42, 42, 42)
+                .addComponent(jButton_GerenciarClientes)
+                .addGap(28, 28, 28)
+                .addComponent(jButton_GerenciarVeiculos)
+                .addContainerGap(356, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1030, 690));
@@ -100,17 +98,17 @@ public class TelaPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton_GerenciarVeiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_GerenciarVeiculoActionPerformed
+    private void jButton_GerenciarVeiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GerenciarVeiculosActionPerformed
         TelaCarro telaCarro = new TelaCarro(gerenciadorVeiculos);
         telaCarro.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jToggleButton_GerenciarVeiculoActionPerformed
+    }//GEN-LAST:event_jButton_GerenciarVeiculosActionPerformed
 
-    private void jToggleButton_GerenciarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_GerenciarClienteActionPerformed
+    private void jButton_GerenciarClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_GerenciarClientesActionPerformed
         TelaCliente telaCliente = new TelaCliente(gerenciadorCliente);
         telaCliente.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jToggleButton_GerenciarClienteActionPerformed
+    }//GEN-LAST:event_jButton_GerenciarClientesActionPerformed
 
     /**
      * @param args the command line arguments
@@ -120,11 +118,11 @@ public class TelaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton_GerenciarClientes;
+    private javax.swing.JButton jButton_GerenciarVeiculos;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JToggleButton jToggleButton_GerenciarCliente;
-    private javax.swing.JToggleButton jToggleButton_GerenciarVeiculo;
     // End of variables declaration//GEN-END:variables
 }

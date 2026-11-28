@@ -59,7 +59,7 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
         jTextField_Modelo = new javax.swing.JTextField();
         jToggleButton_Cadastrar = new javax.swing.JToggleButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));

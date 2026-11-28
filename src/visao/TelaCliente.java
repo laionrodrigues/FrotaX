@@ -38,9 +38,9 @@ public class TelaCliente extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable_TabelaCliente = new javax.swing.JTable();
         jButton_Voltar = new javax.swing.JButton();
-        jToggleButton_CadastrarCliente = new javax.swing.JToggleButton();
-        jToggleButton_RemoverCliente = new javax.swing.JToggleButton();
         jLabel2 = new javax.swing.JLabel();
+        jButton_RemoverCliente = new javax.swing.JButton();
+        jButton_CadastrarCliente = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -92,14 +92,14 @@ public class TelaCliente extends javax.swing.JFrame {
         jButton_Voltar.setText("Voltar");
         jButton_Voltar.addActionListener(this::jButton_VoltarActionPerformed);
 
-        jToggleButton_CadastrarCliente.setText("Cadastrar");
-        jToggleButton_CadastrarCliente.addActionListener(this::jToggleButton_CadastrarClienteActionPerformed);
-
-        jToggleButton_RemoverCliente.setText("Remover");
-        jToggleButton_RemoverCliente.addActionListener(this::jToggleButton_RemoverClienteActionPerformed);
-
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel2.setText("FrotaX");
+
+        jButton_RemoverCliente.setText("Remover");
+        jButton_RemoverCliente.addActionListener(this::jButton_RemoverClienteActionPerformed);
+
+        jButton_CadastrarCliente.setText("Cadastrar");
+        jButton_CadastrarCliente.addActionListener(this::jButton_CadastrarClienteActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -113,13 +113,13 @@ public class TelaCliente extends javax.swing.JFrame {
                 .addComponent(jScrollPane1)
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(398, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jToggleButton_RemoverCliente)
-                        .addGap(40, 40, 40)
-                        .addComponent(jToggleButton_CadastrarCliente))
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jButton_RemoverCliente)
+                        .addGap(38, 38, 38)
+                        .addComponent(jButton_CadastrarCliente)))
                 .addGap(431, 431, 431))
         );
         jPanel1Layout.setVerticalGroup(
@@ -131,8 +131,8 @@ public class TelaCliente extends javax.swing.JFrame {
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jToggleButton_CadastrarCliente)
-                    .addComponent(jToggleButton_RemoverCliente))
+                    .addComponent(jButton_RemoverCliente)
+                    .addComponent(jButton_CadastrarCliente))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 511, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -154,18 +154,13 @@ public class TelaCliente extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton_CadastrarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_CadastrarClienteActionPerformed
-        TelaCadastrarCliente telaCadastrarCliente = new TelaCadastrarCliente(gerenciadorCliente, this);
-        telaCadastrarCliente.setVisible(true);
-    }//GEN-LAST:event_jToggleButton_CadastrarClienteActionPerformed
-
     private void jButton_VoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_VoltarActionPerformed
         TelaPrincipal telaPrincipal = new TelaPrincipal();
         telaPrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton_VoltarActionPerformed
 
-    private void jToggleButton_RemoverClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_RemoverClienteActionPerformed
+    private void jButton_RemoverClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_RemoverClienteActionPerformed
         int linha = jTable_TabelaCliente.getSelectedRow();
         if (linha == -1) {
             javax.swing.JOptionPane.showMessageDialog(this, "Selecione um cliente para remover.");
@@ -181,7 +176,12 @@ public class TelaCliente extends javax.swing.JFrame {
         } catch (IllegalArgumentException ex) {
             javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage());
         }
-    }//GEN-LAST:event_jToggleButton_RemoverClienteActionPerformed
+    }//GEN-LAST:event_jButton_RemoverClienteActionPerformed
+
+    private void jButton_CadastrarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_CadastrarClienteActionPerformed
+        TelaCadastrarCliente telaCadastrarCliente = new TelaCadastrarCliente(gerenciadorCliente, this);
+        telaCadastrarCliente.setVisible(true);
+    }//GEN-LAST:event_jButton_CadastrarClienteActionPerformed
 
     
     protected void carregarTabela() {
@@ -207,13 +207,13 @@ public class TelaCliente extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton_CadastrarCliente;
+    private javax.swing.JButton jButton_RemoverCliente;
     private javax.swing.JButton jButton_Voltar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable_TabelaCliente;
-    private javax.swing.JToggleButton jToggleButton_CadastrarCliente;
-    private javax.swing.JToggleButton jToggleButton_RemoverCliente;
     // End of variables declaration//GEN-END:variables
 }

@@ -8,6 +8,7 @@ public class TelaLoguin extends javax.swing.JFrame {
 
     public TelaLoguin() {
         initComponents();
+
         this.configTelas();
     }
     
@@ -16,6 +17,7 @@ public class TelaLoguin extends javax.swing.JFrame {
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/imagens/Logo.png")).getImage());
         setResizable(false);
         setLocationRelativeTo(this);
+        getRootPane().setDefaultButton(jButton_Entrar); 
     }
 
    @SuppressWarnings("unchecked")
@@ -23,12 +25,12 @@ public class TelaLoguin extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jToggleButton_Entrar = new javax.swing.JToggleButton();
         jLabel2 = new javax.swing.JLabel();
         jTextField_CampoLoguin = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jPasswordField_CampoSenha = new javax.swing.JPasswordField();
         jLabel4 = new javax.swing.JLabel();
+        jButton_Entrar = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -41,11 +43,6 @@ public class TelaLoguin extends javax.swing.JFrame {
         jPanel1.setMinimumSize(new java.awt.Dimension(1024, 700));
         jPanel1.setOpaque(false);
         jPanel1.setPreferredSize(new java.awt.Dimension(1024, 700));
-
-        jToggleButton_Entrar.setText("Entrar");
-        jToggleButton_Entrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jToggleButton_Entrar.setFocusCycleRoot(true);
-        jToggleButton_Entrar.addActionListener(this::jToggleButton_EntrarActionPerformed);
 
         jLabel2.setText("Loguin:");
 
@@ -62,15 +59,15 @@ public class TelaLoguin extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel4.setText("FrotaX");
 
+        jButton_Entrar.setText("Entrar");
+        jButton_Entrar.addActionListener(this::jButton_EntrarActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(458, 458, 458)
-                        .addComponent(jToggleButton_Entrar))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(388, 388, 388)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -80,7 +77,10 @@ public class TelaLoguin extends javax.swing.JFrame {
                             .addComponent(jPasswordField_CampoSenha, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(435, 435, 435)
-                        .addComponent(jLabel4)))
+                        .addComponent(jLabel4))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(467, 467, 467)
+                        .addComponent(jButton_Entrar)))
                 .addContainerGap(407, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -96,9 +96,9 @@ public class TelaLoguin extends javax.swing.JFrame {
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPasswordField_CampoSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
-                .addComponent(jToggleButton_Entrar)
-                .addGap(211, 211, 211))
+                .addGap(32, 32, 32)
+                .addComponent(jButton_Entrar)
+                .addGap(207, 207, 207))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1024, 700));
@@ -116,7 +116,11 @@ public class TelaLoguin extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton_EntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_EntrarActionPerformed
+    private void jTextField_CampoLoguinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_CampoLoguinActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField_CampoLoguinActionPerformed
+
+    private void jButton_EntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_EntrarActionPerformed
         String loginDigitado = jTextField_CampoLoguin.getText().trim();
         char[] senhaDigitada = jPasswordField_CampoSenha.getPassword();
 
@@ -158,11 +162,7 @@ public class TelaLoguin extends javax.swing.JFrame {
         TelaPrincipal telaPrincipal = new TelaPrincipal();
         telaPrincipal.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jToggleButton_EntrarActionPerformed
-
-    private void jTextField_CampoLoguinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_CampoLoguinActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField_CampoLoguinActionPerformed
+    }//GEN-LAST:event_jButton_EntrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -172,6 +172,7 @@ public class TelaLoguin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton_Entrar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -179,6 +180,5 @@ public class TelaLoguin extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPasswordField jPasswordField_CampoSenha;
     private javax.swing.JTextField jTextField_CampoLoguin;
-    private javax.swing.JToggleButton jToggleButton_Entrar;
     // End of variables declaration//GEN-END:variables
 }

@@ -38,6 +38,7 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/imagens/Logo.png")).getImage());
         setResizable(false);
         setLocationRelativeTo(this);
+        getRootPane().setDefaultButton(jButton_CadastrarCliente); 
     }
 
     /**
@@ -60,9 +61,9 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
         jTextField_DataNascimento = new javax.swing.JTextField();
         jTextField_CNH = new javax.swing.JTextField();
         jTextField_CPF = new javax.swing.JTextField();
-        jToggleButton_Cadastrar = new javax.swing.JToggleButton();
+        jButton_CadastrarCliente = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -83,8 +84,8 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
 
         jTextField_CPF.addActionListener(this::jTextField_CPFActionPerformed);
 
-        jToggleButton_Cadastrar.setText("Cadastrar");
-        jToggleButton_Cadastrar.addActionListener(this::jToggleButton_CadastrarActionPerformed);
+        jButton_CadastrarCliente.setText("Cadastrar");
+        jButton_CadastrarCliente.addActionListener(this::jButton_CadastrarClienteActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -93,7 +94,7 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jToggleButton_Cadastrar)
+                    .addComponent(jButton_CadastrarCliente)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(jPanel1Layout.createSequentialGroup()
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -140,7 +141,7 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
                     .addComponent(jLabel9)
                     .addComponent(jTextField_CNH, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jToggleButton_Cadastrar)
+                .addComponent(jButton_CadastrarCliente)
                 .addContainerGap(42, Short.MAX_VALUE))
         );
 
@@ -149,7 +150,19 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton_CadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_CadastrarActionPerformed
+    private void jTextField_DataNascimentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_DataNascimentoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField_DataNascimentoActionPerformed
+
+    private void jTextField_SobrenomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_SobrenomeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField_SobrenomeActionPerformed
+
+    private void jTextField_CPFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_CPFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField_CPFActionPerformed
+
+    private void jButton_CadastrarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_CadastrarClienteActionPerformed
         try {
             String nome = jTextField_Nome.getText();
             String sobrenome = jTextField_Sobrenome.getText();
@@ -171,20 +184,8 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Atenção", JOptionPane.WARNING_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-        }      
-    }//GEN-LAST:event_jToggleButton_CadastrarActionPerformed
-
-    private void jTextField_DataNascimentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_DataNascimentoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField_DataNascimentoActionPerformed
-
-    private void jTextField_SobrenomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_SobrenomeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField_SobrenomeActionPerformed
-
-    private void jTextField_CPFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField_CPFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField_CPFActionPerformed
+        }
+    }//GEN-LAST:event_jButton_CadastrarClienteActionPerformed
 
     /**
      * @param args the command line arguments
@@ -212,6 +213,7 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton_CadastrarCliente;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel7;
@@ -223,6 +225,5 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField_DataNascimento;
     private javax.swing.JTextField jTextField_Nome;
     private javax.swing.JTextField jTextField_Sobrenome;
-    private javax.swing.JToggleButton jToggleButton_Cadastrar;
     // End of variables declaration//GEN-END:variables
 }

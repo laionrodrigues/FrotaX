@@ -39,9 +39,9 @@ public class TelaCarro extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable_TabelaCarros = new javax.swing.JTable();
         jButton_Voltar = new javax.swing.JButton();
-        jToggleButton_CadastrarVeiculo = new javax.swing.JToggleButton();
-        jToggleButton_RemoverVeiculo = new javax.swing.JToggleButton();
         jLabel2 = new javax.swing.JLabel();
+        jButton_RemoverCarro = new javax.swing.JButton();
+        jButton_CadastrarCarro = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -93,14 +93,14 @@ public class TelaCarro extends javax.swing.JFrame {
         jButton_Voltar.setText("Voltar");
         jButton_Voltar.addActionListener(this::jButton_VoltarActionPerformed);
 
-        jToggleButton_CadastrarVeiculo.setText("Cadastrar");
-        jToggleButton_CadastrarVeiculo.addActionListener(this::jToggleButton_CadastrarVeiculoActionPerformed);
-
-        jToggleButton_RemoverVeiculo.setText("Remover");
-        jToggleButton_RemoverVeiculo.addActionListener(this::jToggleButton_RemoverVeiculoActionPerformed);
-
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel2.setText("FrotaX");
+
+        jButton_RemoverCarro.setText("Remover");
+        jButton_RemoverCarro.addActionListener(this::jButton_RemoverCarroActionPerformed);
+
+        jButton_CadastrarCarro.setText("Cadastrar");
+        jButton_CadastrarCarro.addActionListener(this::jButton_CadastrarCarroActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -110,17 +110,15 @@ public class TelaCarro extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jButton_Voltar)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jScrollPane1)
-                .addContainerGap())
+            .addComponent(jScrollPane1)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(396, Short.MAX_VALUE)
+                .addContainerGap(393, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jToggleButton_RemoverVeiculo)
-                        .addGap(40, 40, 40)
-                        .addComponent(jToggleButton_CadastrarVeiculo))
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jButton_RemoverCarro)
+                        .addGap(43, 43, 43)
+                        .addComponent(jButton_CadastrarCarro)))
                 .addGap(431, 431, 431))
         );
         jPanel1Layout.setVerticalGroup(
@@ -132,8 +130,8 @@ public class TelaCarro extends javax.swing.JFrame {
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jToggleButton_CadastrarVeiculo)
-                    .addComponent(jToggleButton_RemoverVeiculo))
+                    .addComponent(jButton_RemoverCarro)
+                    .addComponent(jButton_CadastrarCarro))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 511, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -155,18 +153,13 @@ public class TelaCarro extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton_CadastrarVeiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_CadastrarVeiculoActionPerformed
-        TelaCadastrarCarro telaCadastrarCarro = new TelaCadastrarCarro(gerenciadorVeiculos, this);
-        telaCadastrarCarro.setVisible(true);
-    }//GEN-LAST:event_jToggleButton_CadastrarVeiculoActionPerformed
-
     private void jButton_VoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_VoltarActionPerformed
         TelaPrincipal telaPrincipal = new TelaPrincipal();
         telaPrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton_VoltarActionPerformed
 
-    private void jToggleButton_RemoverVeiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton_RemoverVeiculoActionPerformed
+    private void jButton_RemoverCarroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_RemoverCarroActionPerformed
         int linha = jTable_TabelaCarros.getSelectedRow();
         if (linha == -1) {
             javax.swing.JOptionPane.showMessageDialog(this, "Selecione um veículo para remover.");
@@ -182,7 +175,12 @@ public class TelaCarro extends javax.swing.JFrame {
         } catch (IllegalArgumentException ex) {
             javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage());
         }
-    }//GEN-LAST:event_jToggleButton_RemoverVeiculoActionPerformed
+    }//GEN-LAST:event_jButton_RemoverCarroActionPerformed
+
+    private void jButton_CadastrarCarroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_CadastrarCarroActionPerformed
+        TelaCadastrarCarro telaCadastrarCarro = new TelaCadastrarCarro(gerenciadorVeiculos, this);
+        telaCadastrarCarro.setVisible(true);
+    }//GEN-LAST:event_jButton_CadastrarCarroActionPerformed
 
     
     protected void carregarTabela() {
@@ -211,13 +209,13 @@ public class TelaCarro extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton_CadastrarCarro;
+    private javax.swing.JButton jButton_RemoverCarro;
     private javax.swing.JButton jButton_Voltar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable_TabelaCarros;
-    private javax.swing.JToggleButton jToggleButton_CadastrarVeiculo;
-    private javax.swing.JToggleButton jToggleButton_RemoverVeiculo;
     // End of variables declaration//GEN-END:variables
 }
