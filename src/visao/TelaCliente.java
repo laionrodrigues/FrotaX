@@ -93,15 +93,18 @@ public class TelaCliente extends javax.swing.JFrame {
         }
 
         jButton_Voltar.setText("Voltar");
+        jButton_Voltar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_Voltar.addActionListener(this::jButton_VoltarActionPerformed);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel2.setText("FrotaX");
 
         jButton_RemoverCliente.setText("Remover");
+        jButton_RemoverCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_RemoverCliente.addActionListener(this::jButton_RemoverClienteActionPerformed);
 
         jButton_CadastrarCliente.setText("Cadastrar");
+        jButton_CadastrarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_CadastrarCliente.addActionListener(this::jButton_CadastrarClienteActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

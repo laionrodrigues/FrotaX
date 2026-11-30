@@ -60,6 +60,7 @@ public class TelaLoguin extends javax.swing.JFrame {
         jLabel4.setText("FrotaX");
 
         jButton_Entrar.setText("Entrar");
+        jButton_Entrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_Entrar.addActionListener(this::jButton_EntrarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

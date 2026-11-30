@@ -85,6 +85,7 @@ public class TelaCadastrarCliente extends javax.swing.JFrame {
         jTextField_CPF.addActionListener(this::jTextField_CPFActionPerformed);
 
         jButton_CadastrarCliente.setText("Cadastrar");
+        jButton_CadastrarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_CadastrarCliente.addActionListener(this::jButton_CadastrarClienteActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

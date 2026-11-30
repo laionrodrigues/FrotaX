@@ -56,47 +56,53 @@ public class TelaPrincipal extends javax.swing.JFrame {
         jPanel1.setOpaque(false);
         jPanel1.setPreferredSize(new java.awt.Dimension(1024, 700));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
         jLabel2.setText("FrotaX");
 
         jButton_GerenciarClientes.setText("Gerenciar Clientes");
+        jButton_GerenciarClientes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_GerenciarClientes.addActionListener(this::jButton_GerenciarClientesActionPerformed);
 
         jButton_GerenciarVeiculos.setText("Gerenciar Veículos");
+        jButton_GerenciarVeiculos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_GerenciarVeiculos.addActionListener(this::jButton_GerenciarVeiculosActionPerformed);
 
         jButton_Financeiro.setText("Financeiro");
+        jButton_Financeiro.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_Financeiro.addActionListener(this::jButton_FinanceiroActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(448, 448, 448)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton_GerenciarVeiculos)
+                    .addComponent(jButton_GerenciarClientes))
+                .addGap(455, 455, 455))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(448, 448, 448)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton_GerenciarVeiculos)
-                            .addComponent(jButton_GerenciarClientes)
-                            .addComponent(jLabel2)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(467, 467, 467)
-                        .addComponent(jButton_Financeiro)))
+                        .addComponent(jButton_Financeiro))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(438, 438, 438)
+                        .addComponent(jLabel2)))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(180, 180, 180)
+                .addGap(160, 160, 160)
                 .addComponent(jLabel2)
-                .addGap(42, 42, 42)
+                .addGap(62, 62, 62)
                 .addComponent(jButton_GerenciarClientes)
                 .addGap(18, 18, 18)
                 .addComponent(jButton_GerenciarVeiculos)
                 .addGap(18, 18, 18)
                 .addComponent(jButton_Financeiro)
-                .addContainerGap(325, Short.MAX_VALUE))
+                .addContainerGap(309, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1030, 690));

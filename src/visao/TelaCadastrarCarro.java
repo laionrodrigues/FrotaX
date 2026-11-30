@@ -79,6 +79,7 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
         jTextField_Marca.addActionListener(this::jTextField_MarcaActionPerformed);
 
         jButton_CadastrarCarro.setText("Cadastrar");
+        jButton_CadastrarCarro.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_CadastrarCarro.addActionListener(this::jButton_CadastrarCarroActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

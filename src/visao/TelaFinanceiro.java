@@ -97,6 +97,7 @@ public class TelaFinanceiro extends javax.swing.JFrame {
         }
 
         jButton_Voltar.setText("Voltar");
+        jButton_Voltar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_Voltar.addActionListener(this::jButton_VoltarActionPerformed);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
