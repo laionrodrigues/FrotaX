@@ -112,8 +112,6 @@ public abstract class Veiculo {
         this.precoBase = precoBase.setScale(2, RoundingMode.HALF_EVEN);
     }
 
-    public abstract int getHorasAlugadas();
-
     public void setAnoFabricacao(int anoFabricacao) {
         int anoMinimo = Year.now().plusYears(-6).getValue();
         int anoMaximo = Year.now().plusYears(1).getValue();

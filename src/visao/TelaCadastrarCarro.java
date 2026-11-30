@@ -163,22 +163,22 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
             int anoFabricacao = Integer.parseInt(jTextField_AnoFabricacao.getText());           
             
             if(tipo.equalsIgnoreCase("Carro")) {
-                Carro carro = new Carro(placa, tipo, marca, modelo, anoFabricacao, 6);
+                Carro carro = new Carro(placa, tipo, marca, modelo, anoFabricacao);
                 gerenciadorVeiculo.adicionarVeiculo(carro);
                 telaCarro.carregarTabela();
                 this.dispose();
             } else if (tipo.equalsIgnoreCase("Moto")) {
-                Moto moto = new Moto(placa, tipo, marca, modelo, anoFabricacao, 6);
+                Moto moto = new Moto(placa, tipo, marca, modelo, anoFabricacao);
                 gerenciadorVeiculo.adicionarVeiculo(moto);
                 telaCarro.carregarTabela();
                 this.dispose();
             } else if (tipo.equalsIgnoreCase("Camionete")) {
-                Camionete camionete = new Camionete(placa, tipo, marca, modelo, anoFabricacao, 6);
+                Camionete camionete = new Camionete(placa, tipo, marca, modelo, anoFabricacao);
                 gerenciadorVeiculo.adicionarVeiculo(camionete);
                 telaCarro.carregarTabela();
                 this.dispose();
             } else {
-                Caminhao caminhao = new Caminhao(placa, tipo, marca, modelo, anoFabricacao, 6);
+                Caminhao caminhao = new Caminhao(placa, tipo, marca, modelo, anoFabricacao);
                 gerenciadorVeiculo.adicionarVeiculo(caminhao);
                 telaCarro.carregarTabela();
                 this.dispose();
@@ -196,27 +196,6 @@ public class TelaCadastrarCarro extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaCarro().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton_CadastrarCarro;

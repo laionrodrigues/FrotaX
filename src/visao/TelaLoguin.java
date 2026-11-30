@@ -1,6 +1,9 @@
 package visao;
 
 import javax.swing.JOptionPane;
+import service.Financeiro;
+import service.GerenciadorCliente;
+import service.GerenciadorVeiculo;
 
 public class TelaLoguin extends javax.swing.JFrame {
     
@@ -8,7 +11,6 @@ public class TelaLoguin extends javax.swing.JFrame {
 
     public TelaLoguin() {
         initComponents();
-
         this.configTelas();
     }
     
@@ -56,7 +58,7 @@ public class TelaLoguin extends javax.swing.JFrame {
         jPasswordField_CampoSenha.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPasswordField_CampoSenha.setMaximumSize(new java.awt.Dimension(64, 22));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
         jLabel4.setText("FrotaX");
 
         jButton_Entrar.setText("Entrar");
@@ -88,8 +90,8 @@ public class TelaLoguin extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(180, Short.MAX_VALUE)
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(68, 68, 68)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(28, 28, 28)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jTextField_CampoLoguin, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -159,8 +161,12 @@ public class TelaLoguin extends javax.swing.JFrame {
         }
         jTextField_CampoLoguin.setText("");
         jPasswordField_CampoSenha.setText("");
+        
+        GerenciadorVeiculo gv = new GerenciadorVeiculo();
+        GerenciadorCliente gc = new GerenciadorCliente();
+        Financeiro fin = new Financeiro(gv, gc);
 
-        TelaPrincipal telaPrincipal = new TelaPrincipal();
+        TelaPrincipal telaPrincipal = new TelaPrincipal(gv, gc, fin);
         telaPrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton_EntrarActionPerformed

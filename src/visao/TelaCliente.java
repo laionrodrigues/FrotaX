@@ -3,6 +3,7 @@ package visao;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Cliente;
+import service.Financeiro;
 import service.GerenciadorCliente;
 import service.GerenciadorVeiculo;
 
@@ -12,18 +13,16 @@ public class TelaCliente extends javax.swing.JFrame {
     
     private GerenciadorCliente gerenciadorCliente;
     private GerenciadorVeiculo gerenciadorVeiculo;
+    private Financeiro financeiro;
 
-    public TelaCliente(GerenciadorCliente gerenciadorCliente, GerenciadorVeiculo gerenciadorVeiculo) {
+    public TelaCliente(GerenciadorCliente gerenciadorCliente, GerenciadorVeiculo gerenciadorVeiculo, Financeiro financeiro) {
         initComponents();
         this.configTelas();
         this.gerenciadorCliente = gerenciadorCliente;
         this.gerenciadorVeiculo = gerenciadorVeiculo;
+        this.financeiro = financeiro;
         carregarTabela();
         pack();
-    }
-    
-    public TelaCliente() {
-        initComponents();
     }
 
     private void configTelas() {
@@ -87,9 +86,7 @@ public class TelaCliente extends javax.swing.JFrame {
         jTable_TabelaCliente.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         jScrollPane1.setViewportView(jTable_TabelaCliente);
         if (jTable_TabelaCliente.getColumnModel().getColumnCount() > 0) {
-            jTable_TabelaCliente.getColumnModel().getColumn(0).setMinWidth(55);
             jTable_TabelaCliente.getColumnModel().getColumn(0).setPreferredWidth(40);
-            jTable_TabelaCliente.getColumnModel().getColumn(0).setMaxWidth(70);
         }
 
         jButton_Voltar.setText("Voltar");
@@ -161,7 +158,7 @@ public class TelaCliente extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton_VoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_VoltarActionPerformed
-        TelaPrincipal telaPrincipal = new TelaPrincipal(gerenciadorVeiculo, gerenciadorCliente);
+        TelaPrincipal telaPrincipal = new TelaPrincipal(gerenciadorVeiculo, gerenciadorCliente, financeiro);
         telaPrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton_VoltarActionPerformed
@@ -198,7 +195,7 @@ public class TelaCliente extends javax.swing.JFrame {
             modelo.addRow(new Object[]{
                 veiculo.getId(),
                 veiculo.getNome(),
-                veiculo.getDataNascimento(),
+                veiculo.getDataNascimentoFormatada(),
                 veiculo.getCpf(),
                 veiculo.getCnh()
             });
@@ -208,9 +205,6 @@ public class TelaCliente extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-       java.awt.EventQueue.invokeLater(() -> new TelaCliente().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton_CadastrarCliente;

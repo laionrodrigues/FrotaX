@@ -17,6 +17,7 @@ public class Cliente {
     private LocalDate dataNascimento;
     private String cpf;
     private String cnh;
+    private int idVeiculo;
 
     public Cliente(String nome, String sobrenome, LocalDate dataNascimento, String cpf, String cnh) {
         setNome(nome);

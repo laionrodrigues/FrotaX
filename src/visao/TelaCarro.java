@@ -3,6 +3,7 @@ package visao;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.Veiculo;
+import service.Financeiro;
 import service.GerenciadorCliente;
 import service.GerenciadorVeiculo;
 import util.VerificarString;
@@ -13,20 +14,18 @@ public class TelaCarro extends javax.swing.JFrame {
     
     private GerenciadorVeiculo gerenciadorVeiculo;
     private GerenciadorCliente gerenciadorCliente;
+    private Financeiro financeiro;
 
-    public TelaCarro(GerenciadorVeiculo gerenciadorVeiculo, GerenciadorCliente gerenciadorCliente) {
+    public TelaCarro(GerenciadorVeiculo gerenciadorVeiculo, GerenciadorCliente gerenciadorCliente, Financeiro financeiro) {
         initComponents();
         this.configTelas();
         this.gerenciadorVeiculo = gerenciadorVeiculo;
         this.gerenciadorCliente = gerenciadorCliente;
+        this.financeiro = financeiro;
         carregarTabela();
         pack();
     }
-    
-    public TelaCarro() {
-        initComponents();
-    }
-
+   
     private void configTelas() {
         setTitle("FrotaX");
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/imagens/Logo.png")).getImage());
@@ -158,7 +157,7 @@ public class TelaCarro extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton_VoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_VoltarActionPerformed
-        TelaPrincipal telaPrincipal = new TelaPrincipal(gerenciadorVeiculo, gerenciadorCliente);
+        TelaPrincipal telaPrincipal = new TelaPrincipal(gerenciadorVeiculo, gerenciadorCliente, financeiro);
         telaPrincipal.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton_VoltarActionPerformed
@@ -206,9 +205,6 @@ public class TelaCarro extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-       java.awt.EventQueue.invokeLater(() -> new TelaCarro().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton_CadastrarCarro;
