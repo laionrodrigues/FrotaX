@@ -149,9 +149,11 @@ public class TelaFinanceiro extends javax.swing.JFrame {
         }
 
         jButton_Alugar.setText("Alugar");
+        jButton_Alugar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_Alugar.addActionListener(this::jButton_AlugarActionPerformed);
 
         jButton_Desalugar.setText("Desalugar");
+        jButton_Desalugar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_Desalugar.addActionListener(this::jButton_DesalugarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

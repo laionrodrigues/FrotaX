@@ -102,6 +102,7 @@ public class TelaAlugar extends javax.swing.JFrame {
         jLabel2.setText("Saldo cliente:");
 
         jButton_CalcularPreco.setText("Calcular preço");
+        jButton_CalcularPreco.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton_CalcularPreco.addActionListener(this::jButton_CalcularPrecoActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -136,8 +137,8 @@ public class TelaAlugar extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jButton_Alugar)
-                            .addComponent(jTextField_Preco, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton_CalcularPreco)))
+                            .addComponent(jButton_CalcularPreco)
+                            .addComponent(jTextField_Preco, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)

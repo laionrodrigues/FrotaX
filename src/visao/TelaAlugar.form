@@ -73,8 +73,8 @@
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="jButton_Alugar" min="-2" max="-2" attributes="0"/>
-                              <Component id="jTextField_Preco" min="-2" pref="71" max="-2" attributes="0"/>
                               <Component id="jButton_CalcularPreco" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="jTextField_Preco" alignment="0" min="-2" pref="93" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
@@ -216,6 +216,9 @@
         <Component class="javax.swing.JButton" name="jButton_CalcularPreco">
           <Properties>
             <Property name="text" type="java.lang.String" value="Calcular pre&#xe7;o"/>
+            <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
+              <Color id="Cursor em Forma de M&#xe3;o"/>
+            </Property>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton_CalcularPrecoActionPerformed"/>
