@@ -5,7 +5,7 @@ import modelo.Cliente;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GerenciadorCliente {
+public class GerenciadorCliente implements Repositorio<Cliente> {
     private final List<Cliente> clientes = new ArrayList<>();
     private int proximoId = 1;
 
@@ -42,5 +42,20 @@ public class GerenciadorCliente {
 
     public List<Cliente> listarClientes() {
         return List.copyOf(clientes);
+    }
+
+    @Override
+    public void adicionar(Cliente cliente) {
+        adicionarCliente(cliente);
+    }
+
+    @Override
+    public void remover(Cliente cliente) {
+        removerCliente(cliente);
+    }
+
+    @Override
+    public List<Cliente> listar() {
+        return listarClientes();
     }
 }
