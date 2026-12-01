@@ -75,31 +75,159 @@ src/
 └── teste/     → Main para testes rápidos sem interface
 ```
 
+### Diagrama de classes
+
 ```mermaid
 classDiagram
+    direction TB
+
     class Alugavel {
         <<interface>>
+        +getPrecoBase() BigDecimal
+        +getAnoFabricacao() int
+        +isDisponivel() boolean
+        +setDisponivel(boolean) void
     }
+
     class Veiculo {
         <<abstract>>
+        -int id
+        -String placa
+        -String tipo
+        -String marca
+        -String modelo
+        -int anoFabricacao
+        -BigDecimal precoBase
+        -boolean disponivel
+        +Veiculo(placa, tipo, marca, modelo, anoFabricacao, precoBase)
+        +getId() int
+        +getPlaca() String
+        +getTipo() String
+        +getMarca() String
+        +getModelo() String
+        +getAnoFabricacao() int
+        +getPrecoBase() BigDecimal
+        +isDisponivel() boolean
+        +setDisponivel(boolean) void
     }
+
+    class Carro {
+        +Carro(placa, tipo, marca, modelo, anoFabricacao)
+    }
+    class Moto {
+        +Moto(placa, tipo, marca, modelo, anoFabricacao)
+    }
+    class Camionete {
+        +Camionete(placa, tipo, marca, modelo, anoFabricacao)
+    }
+    class Caminhao {
+        +Caminhao(placa, tipo, marca, modelo, anoFabricacao)
+    }
+
+    class Cliente {
+        -int IDADE_MINIMA$
+        -int id
+        -String nome
+        -String sobrenome
+        -LocalDate dataNascimento
+        -String cpf
+        -String cnh
+        +Cliente(nome, sobrenome, dataNascimento, cpf, cnh)
+        +getId() int
+        +getNomeCompleto() String
+        +getDataNascimentoFormatada() String
+        +getCpf() String
+        +getCnh() String
+    }
+
+    class Locacao {
+        -int HORAS_MINIMAS$
+        -Cliente cliente
+        -Veiculo veiculo
+        -int horasAlugadas
+        -BigDecimal valorTotal
+        -boolean ativo
+        +Locacao(cliente, veiculo, horasAlugadas, valorTotal)
+        +getHorasAlugadas() int
+        +getValorTotal() BigDecimal
+        +isAtiva() boolean
+        +encerrar() void
+    }
+
     class Repositorio~T~ {
         <<interface>>
+        +adicionar(T item) void
+        +remover(T item) void
+        +listar() List~T~
     }
+
+    class GerenciadorCliente {
+        -List~Cliente~ clientes
+        -int proximoId
+        +adicionarCliente(Cliente) void
+        +removerCliente(Cliente) void
+        +buscarPorCpf(String) Cliente
+        +listarClientes() List~Cliente~
+    }
+
+    class GerenciadorVeiculo {
+        -List~Veiculo~ veiculos
+        -int proximoId
+        +adicionarVeiculo(Veiculo) void
+        +removerVeiculo(Veiculo) void
+        +listarVeiculos() List~Veiculo~
+    }
+
     class CalculadoraAluguel {
         <<interface>>
+        +calcularAluguel(Veiculo, Cliente, int horas) BigDecimal
     }
+
+    class Financeiro {
+        -GerenciadorCliente gerenciadorCliente
+        -GerenciadorVeiculo gerenciadorVeiculo
+        -List~Locacao~ locacoes
+        +calcularAluguel(Veiculo, Cliente, int horas) BigDecimal
+        +calcularAluguelPorDados(idVeiculo, placa, idCliente, cpf, horas) BigDecimal
+        +alugar(idVeiculo, placa, idCliente, cpf, horas) Locacao
+        +desalugarPorCliente(idCliente, cpf) Locacao
+        +buscarLocacaoAtivaPorCliente(Cliente) Locacao
+        +listarLocacoes() List~Locacao~
+    }
+
+    class Validador {
+        <<utility>>
+        +validarCPF(String)$ boolean
+        +validarCNH(String)$ boolean
+    }
+
+    class VerificarString {
+        <<utility>>
+        +formatarPrimeiraLetraMaiuscula(String)$ String
+        +formatarMoedaReal(BigDecimal)$ String
+        +validarPlaca(String)$ boolean
+    }
+
     Alugavel <|.. Veiculo
     Veiculo <|-- Carro
     Veiculo <|-- Moto
     Veiculo <|-- Camionete
     Veiculo <|-- Caminhao
+
     Repositorio <|.. GerenciadorCliente
     Repositorio <|.. GerenciadorVeiculo
     CalculadoraAluguel <|.. Financeiro
-    Locacao --> Cliente
-    Locacao --> Veiculo
-    Financeiro --> Locacao
+
+    Locacao "*" --> "1" Cliente
+    Locacao "*" --> "1" Veiculo
+    Financeiro "1" o-- "*" Locacao
+    Financeiro --> GerenciadorCliente
+    Financeiro --> GerenciadorVeiculo
+    GerenciadorCliente "1" o-- "*" Cliente
+    GerenciadorVeiculo "1" o-- "*" Veiculo
+
+    Cliente ..> Validador
+    Veiculo ..> VerificarString
 ```
 
 ## ▶️ Como executar
