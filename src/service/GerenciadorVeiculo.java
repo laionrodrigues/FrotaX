@@ -1,5 +1,6 @@
 package service;
 
+import interfaces.Repositorio;
 import modelo.Veiculo;
 
 import java.util.ArrayList;
