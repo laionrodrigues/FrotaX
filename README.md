@@ -67,6 +67,7 @@ Foi desenvolvido como projeto acadêmico no **2º período de Engenharia de Soft
 
 ```
 src/
+├── interfaces/ → interfaces (Alugavel, Repositorio, CalculadoraAluguel)
 ├── modelo/    → entidades (Veiculo, Carro, Moto, Cliente, Locacao...)
 ├── service/   → regras de negócio (gerenciadores e Financeiro)
 ├── util/      → validações e formatações (CPF, CNH, placa, moeda)

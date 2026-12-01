@@ -1,5 +1,6 @@
 package modelo;
 
+import interfaces.Alugavel;
 import util.VerificarString;
 
 import java.math.BigDecimal;
