@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Year;
 
-public abstract class Veiculo {
+public abstract class Veiculo implements Alugavel {
     private int id;
     private String placa;
     private String tipo;

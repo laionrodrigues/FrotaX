@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class GerenciadorVeiculo {
-    private final List<Veiculo> veiculos = new ArrayList();
+public class GerenciadorVeiculo implements Repositorio<Veiculo> {
+    private final List<Veiculo> veiculos = new ArrayList<>();
     private int proximoId = 1;
 
     public void adicionarVeiculo(Veiculo veiculo) {
@@ -27,5 +27,20 @@ public class GerenciadorVeiculo {
 
     public List<Veiculo> listarVeiculos() {
         return Collections.unmodifiableList(veiculos);
+    }
+
+    @Override
+    public void adicionar(Veiculo veiculo) {
+        adicionarVeiculo(veiculo);
+    }
+
+    @Override
+    public void remover(Veiculo veiculo) {
+        removerVeiculo(veiculo);
+    }
+
+    @Override
+    public List<Veiculo> listar() {
+        return listarVeiculos();
     }
 }

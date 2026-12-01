@@ -10,7 +10,7 @@ import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Financeiro {
+public class Financeiro implements CalculadoraAluguel {
     private static final int HORAS_MINIMAS = 6;
 
     private final GerenciadorCliente gerenciadorCliente;
@@ -29,6 +29,7 @@ public class Financeiro {
         return calcularAluguel(veiculo, cliente, horas);
     }
 
+    @Override
     public BigDecimal calcularAluguel(Veiculo veiculo, Cliente cliente, int horas) {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veículo inexistente.");
