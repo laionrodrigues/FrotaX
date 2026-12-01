@@ -1,5 +1,6 @@
 package service;
 
+import interfaces.CalculadoraAluguel;
 import modelo.Cliente;
 import modelo.Locacao;
 import modelo.Veiculo;

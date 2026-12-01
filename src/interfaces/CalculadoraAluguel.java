@@ -1,4 +1,4 @@
-package service;
+package interfaces;
 
 import modelo.Cliente;
 import modelo.Veiculo;
