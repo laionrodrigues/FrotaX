@@ -15,10 +15,24 @@ public class GerenciadorVeiculo implements Repositorio<Veiculo> {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veículo inexistente.");
         }
+        if (buscarPorPlaca(veiculo.getPlaca()) != null) {
+            throw new IllegalArgumentException("Já existe um veículo cadastrado com a placa " + veiculo.getPlaca() + ".");
+        }
         veiculo.setId(proximoId++);
         veiculos.add(veiculo);
     }
 
+    public Veiculo buscarPorPlaca(String placa) {
+        if (placa == null) {
+            return null;
+        }
+        for (Veiculo v : veiculos) {
+            if (v.getPlaca().equalsIgnoreCase(placa.strip())) {
+                return v;
+            }
+        }
+        return null;
+    }
     public void removerVeiculo(Veiculo veiculo) {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veículo inexistente.");
