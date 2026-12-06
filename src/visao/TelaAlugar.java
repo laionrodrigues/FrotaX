@@ -224,7 +224,7 @@ public class TelaAlugar extends javax.swing.JFrame {
             }
             
             if (saldo.compareTo(precoFinal) > 0) {
-                JOptionPane.showMessageDialog(this, "Saldo maior que o aluguel.", "Atenção", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Saldo maior que o valor do aluguel", "Atenção", JOptionPane.WARNING_MESSAGE);
                 return;
             }
             
