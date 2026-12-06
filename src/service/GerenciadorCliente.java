@@ -31,6 +31,9 @@ public class GerenciadorCliente implements Repositorio<Cliente> {
         if (buscarPorCpf(cliente.getCpf()) != null) {
             throw new IllegalArgumentException("Já existe um cliente com esse CPF.");
         }
+        if (buscarPorCnh(cliente.getCnh()) != null) {
+            throw new IllegalArgumentException("Já existe um cliente com essa CNH.");
+        }
         cliente.setId(proximoId++);
         clientes.add(cliente);
         arquivo.salvar(clientes);
@@ -52,6 +55,18 @@ public class GerenciadorCliente implements Repositorio<Cliente> {
         String cpfLimpo = cpf.replace(".", "").replace("-", "");
         for (Cliente cliente : clientes) {
             if (cliente.getCpf().equals(cpfLimpo)) {
+                return cliente;
+            }
+        }
+        return null;
+    }
+    
+    public Cliente buscarPorCnh(String cnh) {
+        if (cnh == null) {
+            throw new IllegalArgumentException("CPF inválido!");
+        }
+        for (Cliente cliente : clientes) {
+            if (cliente.getCnh().equals(cnh)) {
                 return cliente;
             }
         }
