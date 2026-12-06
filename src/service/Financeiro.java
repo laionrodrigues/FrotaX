@@ -4,6 +4,7 @@ import interfaces.CalculadoraAluguel;
 import modelo.Cliente;
 import modelo.Locacao;
 import modelo.Veiculo;
+import persistencia.LocacaoCSV;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -17,13 +18,20 @@ public class Financeiro implements CalculadoraAluguel {
     private final GerenciadorCliente gerenciadorCliente;
     private final GerenciadorVeiculo gerenciadorVeiculo;
     private final List<Locacao> locacoes = new ArrayList<>();
+    private final LocacaoCSV arquivo;
     private BigDecimal precoFinal;
 
     public Financeiro(GerenciadorVeiculo gerenciadorVeiculo, GerenciadorCliente gerenciadorCliente) {
+        this(gerenciadorVeiculo, gerenciadorCliente, new LocacaoCSV());
+    }
+
+    public Financeiro(GerenciadorVeiculo gerenciadorVeiculo, GerenciadorCliente gerenciadorCliente, LocacaoCSV arquivo) {
         this.gerenciadorVeiculo = gerenciadorVeiculo;
         this.gerenciadorCliente = gerenciadorCliente;
+        this.arquivo = arquivo;
+        locacoes.addAll(arquivo.carregar(gerenciadorCliente, gerenciadorVeiculo));
     }
-    
+
     public BigDecimal calcularAluguelPorDados(int idVeiculo, String placa, int idCliente, String cpf, int horas) {
         Veiculo veiculo = buscarVeiculoPorIdEPlaca(idVeiculo, placa);
         Cliente cliente = buscarClientePorIdECpf(idCliente, cpf);
@@ -41,7 +49,7 @@ public class Financeiro implements CalculadoraAluguel {
         if (horas < HORAS_MINIMAS) {
             throw new IllegalArgumentException("Horas inválidas, deve ser maior que 5 horas.");
         }
-        
+
         int anoAtual = Year.now().getValue();
         int anoFabricacao = veiculo.getAnoFabricacao();
 
@@ -78,6 +86,7 @@ public class Financeiro implements CalculadoraAluguel {
 
         Locacao locacao = new Locacao(cliente, veiculo, horas, valorTotal);
         locacoes.add(locacao);
+        arquivo.salvar(locacoes);
         return locacao;
     }
 
@@ -91,6 +100,7 @@ public class Financeiro implements CalculadoraAluguel {
 
         locacao.encerrar();
         locacao.getVeiculo().setDisponivel(true);
+        arquivo.salvar(locacoes);
         return locacao;
     }
 

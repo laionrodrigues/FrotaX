@@ -2,6 +2,7 @@ package service;
 
 import interfaces.Repositorio;
 import modelo.Veiculo;
+import persistencia.VeiculoCSV;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,7 +10,20 @@ import java.util.List;
 
 public class GerenciadorVeiculo implements Repositorio<Veiculo> {
     private final List<Veiculo> veiculos = new ArrayList<>();
+    private final VeiculoCSV arquivo;
     private int proximoId = 1;
+
+    public GerenciadorVeiculo() {
+        this(new VeiculoCSV());
+    }
+
+    public GerenciadorVeiculo(VeiculoCSV arquivo) {
+        this.arquivo = arquivo;
+        for (Veiculo v : arquivo.carregar()) {
+            veiculos.add(v);
+            proximoId = Math.max(proximoId, v.getId() + 1);
+        }
+    }
 
     public void adicionarVeiculo(Veiculo veiculo) {
         if (veiculo == null) {
@@ -20,6 +34,7 @@ public class GerenciadorVeiculo implements Repositorio<Veiculo> {
         }
         veiculo.setId(proximoId++);
         veiculos.add(veiculo);
+        arquivo.salvar(veiculos);
     }
 
     public Veiculo buscarPorPlaca(String placa) {
@@ -37,7 +52,9 @@ public class GerenciadorVeiculo implements Repositorio<Veiculo> {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veículo inexistente.");
         }
-        veiculos.remove(veiculo);
+        if (veiculos.remove(veiculo)) {
+            arquivo.salvar(veiculos);
+        }
     }
 
     public List<Veiculo> listarVeiculos() {

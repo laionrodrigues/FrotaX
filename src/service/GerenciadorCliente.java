@@ -2,13 +2,27 @@ package service;
 
 import interfaces.Repositorio;
 import modelo.Cliente;
+import persistencia.ClienteCSV;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class GerenciadorCliente implements Repositorio<Cliente> {
     private final List<Cliente> clientes = new ArrayList<>();
+    private final ClienteCSV arquivo;
     private int proximoId = 1;
+
+    public GerenciadorCliente() {
+        this(new ClienteCSV());
+    }
+
+    public GerenciadorCliente(ClienteCSV arquivo) {
+        this.arquivo = arquivo;
+        for (Cliente c : arquivo.carregar()) {
+            clientes.add(c);
+            proximoId = Math.max(proximoId, c.getId() + 1);
+        }
+    }
 
     public void adicionarCliente(Cliente cliente) {
         if (cliente == null) {
@@ -19,13 +33,16 @@ public class GerenciadorCliente implements Repositorio<Cliente> {
         }
         cliente.setId(proximoId++);
         clientes.add(cliente);
+        arquivo.salvar(clientes);
     }
 
     public void removerCliente(Cliente cliente) {
         if (cliente == null) {
             throw new IllegalArgumentException("Cliente inexistente.");
         }
-        clientes.remove(cliente);
+        if (clientes.remove(cliente)) {
+            arquivo.salvar(clientes);
+        }
     }
 
     public Cliente buscarPorCpf(String cpf) {
