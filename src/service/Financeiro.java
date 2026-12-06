@@ -93,11 +93,11 @@ public class Financeiro implements CalculadoraAluguel {
     public Locacao desalugarPorCliente(int idCliente, String cpf) {
         Cliente cliente = buscarClientePorIdECpf(idCliente, cpf);
         Locacao locacao = buscarLocacaoAtivaPorCliente(cliente);
-
+        
         if (locacao == null) {
             throw new IllegalStateException("Este cliente não possui aluguel ativo.");
         }
-
+        
         locacao.encerrar();
         locacao.getVeiculo().setDisponivel(true);
         arquivo.salvar(locacoes);

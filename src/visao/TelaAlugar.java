@@ -222,6 +222,16 @@ public class TelaAlugar extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Saldo insuficiente para o aluguel.", "Atenção", JOptionPane.WARNING_MESSAGE);
                 return;
             }
+            
+            if (saldo.compareTo(precoFinal) > 0) {
+                JOptionPane.showMessageDialog(this, "Saldo maior que o aluguel.", "Atenção", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            if (saldo.compareTo(precoFinal) < 0) {
+                JOptionPane.showMessageDialog(this, "Saldo insuficiente para o aluguel.", "Atenção", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
 
             financeiro.alugar(idCarro, placa, idCliente, cpf, horas);
             javax.swing.JOptionPane.showMessageDialog(this, "Veículo alugado com sucesso!");
